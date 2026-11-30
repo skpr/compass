@@ -52,6 +52,11 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 			return m, nil
 
+		case "c":
+			if !m.showHelp && !m.inTrace() {
+				return m.updateKeyClear()
+			}
+
 		// For navigating the main menu.
 		case tea.KeyRight.String():
 			return m.updateKeyRight()

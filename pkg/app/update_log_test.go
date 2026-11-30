@@ -102,7 +102,10 @@ func TestLogs_LongMessageWraps(t *testing.T) {
 
 	view := ansi.Strip(m.View())
 
-	assert.NotContains(t, view, theme.MarkerEllipsis, "the message was cut rather than wrapped")
+	// The footer is left out: the probe path in it is cut through the middle
+	// by design whenever the key hints leave it too little room.
+	lines := strings.Split(view, "\n")
+	assert.NotContains(t, strings.Join(lines[:len(lines)-1], "\n"), theme.MarkerEllipsis, "the message was cut rather than wrapped")
 
 	// Read back off the screen with the wrapping, and the rails around the
 	// selected row, taken out. The words are all there, in order, on however
