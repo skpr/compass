@@ -130,3 +130,10 @@ func (h *history[T]) removeOldest() (T, bool) {
 
 	return value, true
 }
+
+// clear drops every value, keeping the capacity.
+func (h *history[T]) clear() {
+	clear(h.values)
+	h.start = 0
+	h.length = 0
+}

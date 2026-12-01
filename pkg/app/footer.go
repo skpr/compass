@@ -80,7 +80,7 @@ func (m *Model) hints() []hint {
 		hints = append(hints, hint{key: "enter", desc: "open"})
 	}
 
-	hints = append(hints, hint{key: "/", desc: "filter"})
+	hints = append(hints, hint{key: "/", desc: "filter"}, hint{key: "c", desc: "clear"})
 
 	return append(hints,
 		hint{key: "←→", desc: "tabs"},
