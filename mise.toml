@@ -1,7 +1,7 @@
 [tools]
-go = "1.25"
+go = "1.26"
 "go:github.com/cilium/ebpf/cmd/bpf2go" = { version = "v0.19.0" }
-"ubi:golangci/golangci-lint" = "2.6.2"
+"ubi:golangci/golangci-lint" = "2.15.0"
 
 [env]
 CGO_ENABLED = 0
