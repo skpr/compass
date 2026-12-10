@@ -1,11 +1,18 @@
 version: 2
+
 updates:
-  - package-ecosystem: "gomod"
+  - package-ecosystem: gomod
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: weekly
+      day: "tuesday"
+      time: "07:30"
+      timezone: "Australia/Sydney"
+    commit-message:
+      prefix: "build"
+      include: "scope"
     groups:
-      go-dependencies:
+      gomod-deps:
         patterns:
           - "*"
       gomod-security-deps:
@@ -13,3 +20,22 @@ updates:
         patterns: [ "*" ]
     cooldown:
       default-days: 2
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "tuesday"
+      time: "07:30"
+      timezone: "Australia/Sydney"
+    commit-message:
+      prefix: "build"
+      include: "scope"
+    cooldown:
+      default-days: 2
+    groups:
+      github-actions-deps:
+        patterns: [ "*" ]
+      github-actions-security-deps:
+        applies-to: security-updates
+        patterns: [ "*" ]
