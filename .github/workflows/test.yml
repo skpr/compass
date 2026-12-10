@@ -18,7 +18,7 @@ jobs:
 
     steps:
       - name: ⬇️ Git clone the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # The eBPF programs are generated with bpf2go, which needs clang, libbpf
       # and the kernel BTF, so linting and testing runs in the build image.
