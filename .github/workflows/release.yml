@@ -53,7 +53,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: 🔐 Log in to the Container registry
-        uses: docker/login-action@d0b8297dd55199249f38268efae35fcb03f75aab
+        uses: docker/login-action@9913a7f286035e7f7d4e6649a9e524bd93b5c315
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
@@ -88,7 +88,7 @@ jobs:
 
     steps:
       - name: 🔐 Log in to the Container registry
-        uses: docker/login-action@d0b8297dd55199249f38268efae35fcb03f75aab
+        uses: docker/login-action@9913a7f286035e7f7d4e6649a9e524bd93b5c315
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
