@@ -1,4 +1,4 @@
-FROM alpine:3.21 AS build
+FROM alpine:3.25 AS build
 
 USER root
 
@@ -39,7 +39,7 @@ RUN mise run test
 RUN mise run test:race
 
 # Compass CLI.
-FROM alpine:3.21 AS cli
+FROM alpine:3.25 AS cli
 
 RUN apk add bash binutils
 
