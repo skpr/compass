@@ -39,3 +39,22 @@ updates:
       github-actions-security-deps:
         applies-to: security-updates
         patterns: [ "*" ]
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "tuesday"
+      time: "07:30"
+      timezone: "Australia/Sydney"
+    commit-message:
+      prefix: "build"
+      include: "scope"
+    cooldown:
+      default-days: 2
+    groups:
+      docker-deps:
+        patterns: [ "*" ]
+      docker-security-deps:
+        applies-to: security-updates
+        patterns: [ "*" ]
