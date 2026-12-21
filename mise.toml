@@ -1,7 +1,10 @@
+[settings]
+# Take the Go version from go.mod so it follows Dependabot bumps.
+idiomatic_version_file_enable_tools = ["go"]
+
 [tools]
-go = "1.25"
 "go:github.com/cilium/ebpf/cmd/bpf2go" = { version = "v0.19.0" }
-golangci-lint = "2.6.2"
+golangci-lint = "2.16.0"
 
 [env]
 CGO_ENABLED = 0
