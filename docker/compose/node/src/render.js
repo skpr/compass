@@ -1,5 +1,13 @@
 function stripHtml(html) {
-  return html.replace(/<[^>]*>/g, "").trim();
+  // Repeat until nothing changes, so nested tags such as "<scr<script>ipt>"
+  // can't leave a tag behind.
+  let previous;
+  let text = html;
+  do {
+    previous = text;
+    text = text.replace(/<[^>]*>/g, "");
+  } while (text !== previous);
+  return text.trim();
 }
 
 function renderRecipes(recipes) {
